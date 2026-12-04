@@ -1,0 +1,9 @@
+<%= render "header" %>
+<h1>New Playlist</h1>
+
+<div class="row">
+    <%= render "form", playlist: @playlist %>
+</div>
+<div class="row">
+    <%= link_to "Cancel", playlists_path %>
+</div>

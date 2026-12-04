@@ -1,0 +1,10 @@
+<%= form_with model: playlist do |form| %>
+    <div class="row">
+        <%= form.label :name %>
+        <%= form.text_field :name %>
+    </div>
+    <div class="row">
+        <%= form.submit %>
+    </div>
+<% end %>
+

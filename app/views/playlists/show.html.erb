@@ -1,0 +1,53 @@
+<%= render "header" %>
+<div class="row">
+    <h1><%= @song.name %></h1>
+    <%= link_to "Back", songs_path%>
+</div>
+<% @playlist.songs.each do |song| %>
+    <%= image_tag song.featured_image, width: 300, height: 300, onclick: "playAudio(this, #{song.id})" if song.featured_image.attached?%>
+    <%= audio_tag song.featured_audio, id: "#{song.id}" if song.featured_audio.attached? %>
+<% end %>
+<div class="row">
+    <%= link_to "Edit Playlist", edit_song_path(@playlist.id) %>
+</div>
+<script>
+    function playAudio(songID){
+        document.getElementById(songID).addEventListener("click", (e)=>{
+            if(!isPlaying(document.getElementById(songID))){
+                document.getElementById(songID).play();
+                sizeChange(document.getElementById(songID));
+            }
+            else{
+                document.getElementById(songID).pause();
+                sizeChange(document.getElementById(songID));
+            }
+        function sizeChange(songImage){
+            songImage.style.transform = "scale(1.03)";
+            setTimeout(()=>{
+                songImage.style.transform = "scale(1.06)";
+            }, 10)
+            setTimeout(()=>{
+                songImage.style.transform = "scale(1.09)";
+            }, 20)
+            setTimeout(()=>{
+                songImage.style.transform = "scale(1.12)";
+            }, 30)
+            setTimeout(()=>{
+                songImage.style.transform = "scale(1.09)";
+            }, 40)
+            setTimeout(()=>{
+                songImage.style.transform = "scale(1.06)";
+            }, 50)
+            setTimeout(()=>{
+                songImage.style.transform = "scale(1.03)";
+            }, 60)
+            setTimeout(()=>{
+                songImage.style.transform = "scale(1.0)";
+            }, 70)
+        }
+        function isPlaying(audio){
+            return (audio.currentTime > 0 && !audio.paused && !audio.ended && audio.readyState > 2);
+        }
+        });
+    }
+</script>

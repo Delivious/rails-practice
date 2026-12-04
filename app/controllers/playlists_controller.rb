@@ -1,46 +1,51 @@
 class PlaylistsController < ApplicationController
-    before_action :set_song, only: %i[show edit update destroy]
+    before_action :set_playlist, only: %i[show edit update destroy]
 
     def index
-       @songs = Song.all
+       @playlists = Playlist.all
     end
     def search
-        @songs = Song.where("name LIKE ?", "%" + params[:query] + "%").or(Song.where("author LIKE ?", "%" + params[:query] + "%")).all
+        @playlists = Playlist.where("name LIKE ?", "%" + params[:query] + "%").or(Playlist.where("author LIKE ?", "%" + params[:query] + "%")).all
+    end
+    def searchSong
+        @songs = Playlist.Songs.where("name LIKE ?", "%" + params[:query] + "%").or(Playlist.Songs.where("author LIKE ?", "%" + params[:query] + "%")).all
     end
     def show
-        @song = Song.find(params[:id])
+        @playlist = Playlist.find(params[:id])
     end
     def new
-        @song = Song.new
+        @playlist = Playlist.new
     end
-    def create 
-        @song = Song.new((song_params))
-        if @song.save
-            redirect_to @song
+    def create
+        @playlist = Playlist.new(playlist_params)
+        if @playlist.save
+            puts("Saved Successfully")
+            redirect_to songs_path
         else
+            puts("Did not save successfully")
             render :new
         end
     end
     def edit
-        @song = Song.find([params[:id]])
+        @playlist = Playlist.find(params[:id])
     end
     def update
-        @song = Song.find(params[:id])
-        if @song.update(song_params)
-            redirect_to @song
+        @playlist = Playlist.find(params[:id])
+        if @playlist.update(playlist_params)
+            redirect_to @playlist
         else
             render :edit
         end
     end
     def destroy
-        @song.destroy
-        redirect_to songs_path
+        @playlist.destroy
+        redirect_to playlists_path
     end
     private
-        def set_song
-            @song = Song.find(params[:id])
-        end 
-        def song_params
-            params.expect(song: [:name, :author, :desc, :featured_image, :featured_audio])
+        def set_playlist
+            @playlist = Playlist.find(params[:id])
+        end
+        def playlist_params
+            params.require(:playlist).permit(:name)
         end
 end
