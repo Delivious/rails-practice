@@ -8,7 +8,7 @@ class PlaylistsController < ApplicationController
         @playlists = Playlist.where("name LIKE ?", "%" + params[:query] + "%").or(Playlist.where("author LIKE ?", "%" + params[:query] + "%")).all
     end
     def searchSong
-        @songs = Playlist.Songs.where("name LIKE ?", "%" + params[:query] + "%").or(Playlist.Songs.where("author LIKE ?", "%" + params[:query] + "%")).all
+        @songs = Playlist.Song.where("name LIKE ?", "%" + params[:query] + "%").or(Playlist.Song.where("author LIKE ?", "%" + params[:query] + "%")).all
     end
     def show
         @playlist = Playlist.find(params[:id])

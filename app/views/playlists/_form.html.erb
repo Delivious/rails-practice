@@ -4,7 +4,24 @@
         <%= form.text_field :name %>
     </div>
     <div class="row">
+        <%= form.label "Songs" %>
+        <div class="playlistAdd">
+            <% if @songs %>
+                <% @songs.each do |song| %>   
+                    <%= form.collection_check_boxes <% song.name %> %>
+                    <%= image_tag song.featured_image, id: "songImage", width: 50, height: 50 if song.featured_image.attached? %>
+                <% end %>
+            <% end %>
+        </div>
+    </div>
+    <div class="row">
         <%= form.submit %>
     </div>
 <% end %>
-
+<%= form_with url: "/playlists/searchSong", method: :get do |form| %>
+    <div class="row">
+        <%= form.label :query, "Search for songs:" %>
+        <%= form.search_field :query %>
+        <%= form.submit "Search" %>
+    </div>
+<% end %>

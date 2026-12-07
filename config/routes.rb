@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   root "songs#index"
+  get "/playlists/search", to: "playlists#search"
+  get "/playlists/searchSong", to: "playlists#new"
   get "/songs/search", to: "songs#search"
   resources :songs
   resources :playlists
