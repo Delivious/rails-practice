@@ -5,10 +5,7 @@ class PlaylistsController < ApplicationController
        @playlists = Playlist.all
     end
     def search
-        @playlists = Playlist.where("name LIKE ?", "%" + params[:query] + "%").or(Playlist.where("author LIKE ?", "%" + params[:query] + "%")).all
-    end
-    def searchSong
-        @songs = Playlist.Song.where("name LIKE ?", "%" + params[:query] + "%").or(Playlist.Song.where("author LIKE ?", "%" + params[:query] + "%")).all
+        @playlists = Playlist.where("name LIKE ?", "%" + params[:query] + "%")
     end
     def show
         @playlist = Playlist.find(params[:id])

@@ -2,8 +2,8 @@ Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   root "songs#index"
   get "/playlists/search", to: "playlists#search"
-  get "/playlists/searchSong", to: "playlists#new"
   get "/songs/search", to: "songs#search"
+  get "/songs/searchForPlay", to: "playlists#new"
   resources :songs
   resources :playlists
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

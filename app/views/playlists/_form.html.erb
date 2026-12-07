@@ -18,7 +18,7 @@
         <%= form.submit %>
     </div>
 <% end %>
-<%= form_with url: "/playlists/searchSong", method: :get do |form| %>
+<%= form_with url: "/songs/searchForPlay", method: :get do |form| %>
     <div class="row">
         <%= form.label :query, "Search for songs:" %>
         <%= form.search_field :query %>
