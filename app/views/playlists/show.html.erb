@@ -1,53 +1,94 @@
 <%= render "header" %>
 <div class="row">
-    <h1><%= @song.name %></h1>
+    <h1><%= @playlist.name %></h1>
     <%= link_to "Back", songs_path%>
 </div>
-<% @playlist.songs.each do |song| %>
-    <%= image_tag song.featured_image, width: 300, height: 300, onclick: "playAudio(this, #{song.id})" if song.featured_image.attached?%>
-    <%= audio_tag song.featured_audio, id: "#{song.id}" if song.featured_audio.attached? %>
+<% @counter = 0 %>
+<% @songs.each do |song| %>
+    <% @counter += 1 %>
+    <div class="row">
+        <%= image_tag song.featured_image, id: "#{song.name}", class: "img", width: 300, height: 300 if song.featured_image.attached? %>
+        <%= audio_tag song.featured_audio, id: "#{@counter}" if song.featured_audio.attached? %>
+        <%= button_to "Remove from playlist", "/songs/#{song.id}/#{@playlist.id}/removeFromPlaylist", method: :delete %>
+    </div>
 <% end %>
 <div class="row">
-    <%= link_to "Edit Playlist", edit_song_path(@playlist.id) %>
+    <%= link_to "Edit Playlist", edit_playlist_path(@playlist.id) %>
 </div>
+<div id="barContainer"></div>
+<div id="bar"></div>
+
 <script>
-    function playAudio(songID){
-        document.getElementById(songID).addEventListener("click", (e)=>{
-            if(!isPlaying(document.getElementById(songID))){
-                document.getElementById(songID).play();
-                sizeChange(document.getElementById(songID));
+    
+    if(window.myAppInterval){
+        clearInterval(window.myAppInterval)
+        
+    }
+    window.myAppInterval = setInterval(()=>{
+        progressBar();
+    },1000); 
+    for (let i = 0; i < document.getElementsByClassName("img").length; i++){
+        let obj = document.getElementsByClassName("img")[i];
+        obj.addEventListener("click", function(){
+            if(!isPlaying(document.getElementById(i+1))){
+                pauseAll();
+                document.getElementById(i+1).play();
+                sizeChange(obj);
+                document.title = obj.id
             }
             else{
-                document.getElementById(songID).pause();
-                sizeChange(document.getElementById(songID));
+                document.getElementById(i+1).pause();
+                sizeChange(obj);
             }
-        function sizeChange(songImage){
-            songImage.style.transform = "scale(1.03)";
-            setTimeout(()=>{
-                songImage.style.transform = "scale(1.06)";
-            }, 10)
-            setTimeout(()=>{
-                songImage.style.transform = "scale(1.09)";
-            }, 20)
-            setTimeout(()=>{
-                songImage.style.transform = "scale(1.12)";
-            }, 30)
-            setTimeout(()=>{
-                songImage.style.transform = "scale(1.09)";
-            }, 40)
-            setTimeout(()=>{
-                songImage.style.transform = "scale(1.06)";
-            }, 50)
-            setTimeout(()=>{
-                songImage.style.transform = "scale(1.03)";
-            }, 60)
-            setTimeout(()=>{
-                songImage.style.transform = "scale(1.0)";
-            }, 70)
-        }
-        function isPlaying(audio){
-            return (audio.currentTime > 0 && !audio.paused && !audio.ended && audio.readyState > 2);
-        }
         });
+    }
+    function sizeChange(songImage){
+        songImage.style.transform = "scale(1.03)";
+        setTimeout(()=>{
+            songImage.style.transform = "scale(1.06)";
+        }, 10)
+        setTimeout(()=>{
+            songImage.style.transform = "scale(1.09)";
+        }, 20)
+        setTimeout(()=>{
+            songImage.style.transform = "scale(1.12)";
+        }, 30)
+        setTimeout(()=>{
+            songImage.style.transform = "scale(1.09)";
+        }, 40)
+        setTimeout(()=>{
+            songImage.style.transform = "scale(1.06)";
+        }, 50)
+        setTimeout(()=>{
+            songImage.style.transform = "scale(1.03)";
+        }, 60)
+        setTimeout(()=>{
+            songImage.style.transform = "scale(1.0)";
+        }, 70)
+    }
+    function isPlaying(audio){
+        return !audio.paused && !audio.ended && audio.readyState > 2;
+    }
+    function pauseAll(){
+        for (let i = 0; i < document.getElementsByTagName("audio").length; i++){
+            let obj = document.getElementsByTagName("audio")[i];
+            if(!obj.paused && !obj.ended && obj.readyState > 2){
+                obj.pause();
+                obj.currentTime = 0;
+            }
+        }
+    }
+    function progressBar(){
+        let playingAudio = "";
+        for (let i = 0; i < document.getElementsByTagName("audio").length; i++){
+            let obj = document.getElementsByTagName("audio")[i];
+            if(!obj.paused && !obj.ended && obj.readyState > 2){
+                playingAudio = obj;
+            }
+        }
+        console.log("changing bar")
+        const bar = document.getElementById("bar");
+        let newBarValue = 100*(playingAudio.currentTime/playingAudio.duration);
+        bar.style.width = `${newBarValue}%`;
     }
 </script>

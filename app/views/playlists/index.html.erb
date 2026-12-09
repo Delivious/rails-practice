@@ -1,0 +1,37 @@
+<%= render "header" %>
+<h1>Playlists</h1>
+<div class="row">
+    <div class="container">
+        <%= form_with url: "/playlists/search", method: :get do |form| %>
+            <%= form.label :query, "Search for:" %>
+            <%= form.search_field :query %>
+            <%= form.submit "Search" %>
+        <% end %>
+    </div>
+</div>
+<% @playlists.each do |playlist| %>
+    <div class="row">
+        <% @counter = 0 %>   
+        <% @failsafe = 0 %>
+        <% while @counter < 4 && @failsafe < 5 %>
+            <% playlist.songs.each do |song| %>
+                <% if @counter < 4 %>
+                    <% if @counter >= 2 %>
+                        <%= image_tag song.featured_image, class: "img-bottom", width: 50, height: 50 if song.featured_image.attached? %>
+                    <% end %>
+                    <% if @counter <= 1 %>
+                        <%= image_tag song.featured_image, width: 50, height: 50 if song.featured_image.attached? %>
+                    <% end %>
+                    <% @counter += 1 %>
+                <% end %>
+            <% end %>
+            <% @failsafe += 1 %>
+        <% end %>
+        <h3><b><%= playlist.name %></b></h3>
+    </div>
+    <div class="row">
+    </div>
+    <div class="row">
+        <%= link_to "View Playlist", playlist_path(playlist) %>
+    </div>
+<% end %>

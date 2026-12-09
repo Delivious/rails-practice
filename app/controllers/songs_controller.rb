@@ -7,11 +7,9 @@ class SongsController < ApplicationController
     def search
         @songs = Song.where("name LIKE ?", "%" + params[:query] + "%").or(Song.where("author LIKE ?", "%" + params[:query] + "%")).all
     end
-    def searchForPlay
-        @songs = Songs.where("name LIKE ?", "%" + params[:query] + "%").or(Songs.where("author LIKE ?", "%" + params[:query] + "%")).all
-    end
     def show
         @song = Song.find(params[:id])
+        @playlist = Playlist.all
     end
     def new
         @song = Song.new

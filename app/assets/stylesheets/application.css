@@ -72,3 +72,22 @@ ul{
 .col{
     margin: 20px;
 }
+.img-bottom{
+    transform: translate(-100px,50px);
+}
+#barContainer{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 50px;
+    width: 100%;
+    background-color: rgb(20,20,20);
+}
+#bar{
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    height: 5px;
+    width: 0px;
+    background-color: red;
+}

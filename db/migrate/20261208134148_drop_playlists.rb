@@ -7,4 +7,3 @@ class DropPlaylists < ActiveRecord::Migration[8.1]
     fail ActiveRecord::IrreversibleMigration
   end
 end
-

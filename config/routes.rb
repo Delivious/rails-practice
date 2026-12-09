@@ -3,7 +3,8 @@ Rails.application.routes.draw do
   root "songs#index"
   get "/playlists/search", to: "playlists#search"
   get "/songs/search", to: "songs#search"
-  get "/songs/searchForPlay", to: "playlists#new"
+  post "/songs/:id/addToPlaylist", to: "playlists#addToPlaylist"
+  delete "/songs/:id/:playlist_id/removeFromPlaylist", to: "playlists#removeFromPlaylist"
   resources :songs
   resources :playlists
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
