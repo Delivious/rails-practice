@@ -4,11 +4,11 @@
             <%= e.full_message %>
         <% end %>
     </div>
-    <div class="row">
-        <%= form.label :name %>
-        <%= form.text_field :name %>
+    <div class="row input-group input-group-lg">
+        <%= form.label :name, class:"input-group-text col-3", id: "inputGroup-sizing-lg" %>
+        <%= form.text_field :name, class: "form-control col-9" %>
     </div>
-    <div class="row">
-        <%= form.submit %>
+    <div class="row input-group mb-3">
+        <%= form.submit "Create Playlist", class: "btn btn-outline-secondary" %>
     </div>
 <% end %>

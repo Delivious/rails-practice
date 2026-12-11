@@ -1,22 +1,33 @@
 <%= render "header" %>
-<div class="row">
+<div class="row text-center">
     <h1><%= @playlist.name %></h1>
     <%= link_to "Back", songs_path%>
 </div>
 <% @counter = 0 %>
 <% @songs.each do |song| %>
     <% @counter += 1 %>
-    <div class="row">
-        <%= image_tag song.featured_image, id: "#{song.name}", class: "img", width: 300, height: 300 if song.featured_image.attached? %>
-        <%= audio_tag song.featured_audio, id: "#{@counter}" if song.featured_audio.attached? %>
-        <%= button_to "Remove from playlist", "/songs/#{song.id}/#{@playlist.id}/removeFromPlaylist", method: :delete %>
+    <div class="container">
+        <div class="row">
+            <div class="text-center col-4 p-5">
+                <%= image_tag song.featured_image, id: "#{song.name}", class: "img rounded", width: 175, height: 175, onclick: "playAllSongs(event)" if song.featured_image.attached? %>
+            </div>
+            <%= audio_tag song.featured_audio, id: "#{@counter}" if song.featured_audio.attached? %>
+            <div class="text-center col-4 p-5">
+                <%= button_to "Remove from playlist", "/songs/#{song.id}/#{@playlist.id}/removeFromPlaylist", method: :delete, class: "btn btn-danger" %>
+            </div>
+            <div class="text-center col-4 p-5">
+                <h4><%= song.name %> - <%= song.author %></h4>
+            </div>
+        </div>
     </div>
 <% end %>
-<div class="row">
+<div class="row text-center">
     <%= link_to "Edit Playlist", edit_playlist_path(@playlist.id) %>
 </div>
+
 <div id="barContainer"></div>
 <div id="bar"></div>
+<%= image_tag image_path("skip.png"), id: "skipButton", onclick: "skipSong(event)", class: "img rounded", width: 125, height: 50 %>
 
 <script>
     
@@ -82,7 +93,7 @@
         let playingAudio = "";
         for (let i = 0; i < document.getElementsByTagName("audio").length; i++){
             let obj = document.getElementsByTagName("audio")[i];
-            if(!obj.paused && !obj.ended && obj.readyState > 2){
+            if(isPlaying(obj)){
                 playingAudio = obj;
             }
         }
@@ -91,4 +102,25 @@
         let newBarValue = 100*(playingAudio.currentTime/playingAudio.duration);
         bar.style.width = `${newBarValue}%`;
     }
+    function playAllSongs(event){
+        let playedSongs = event.target.dataset.id || 1;
+        let audioElements = document.getElementsByTagName("audio");
+        setInterval(()=>{
+                for (let i = 0; i < audioElements.length; i++){
+                    if (audioElements[i].currentTime === audioElements[i].duration){
+                        audioElements[i+1].play();
+                        audioElements[i].currentTime = 0;
+                    }
+                }
+        }, 300)
+    }
+    function skipSong(event){
+        for(let i = 0; i < document.getElementsByTagName("audio").length; i++){
+            if(isPlaying(document.getElementsByTagName("audio")[i])){
+                let song = document.getElementsByTagName("audio")[i];
+                song.currentTime = song.duration;
+            }
+        }
+    }
+
 </script>

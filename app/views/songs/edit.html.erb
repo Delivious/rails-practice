@@ -1,12 +1,12 @@
 <%= render "header" %>
 <h1>Edit Song</h1>
 
-<div class="row">
+<div class="row text-center">
     <%= render "form", song: @song %>
 </div>
-<div class="row">
+<div class="row text-center">
     <%= button_to "Delete", @song, method: :delete, data: { turbo_confirm: "Are You Sure?" } %>
 </div>
-<div class="row">
+<div class="row text-center">
     <%= link_to "Cancel", song_path(@song) %>
 </div>

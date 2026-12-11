@@ -1,0 +1,45 @@
+<%= render "header" %>
+<h1>Playlists</h1>
+<div class="row">
+    <div class="container">
+        <%= form_with url: "/playlists/search", method: :get do |form| %>
+            <div class="row input-group mb-3">
+                <%= form.label "Search", class:"input-group-text col-2", id: "inputGroup-sizing-lg" %>
+                <%= form.text_field :query, class: "form-control col-8" %>
+                <%= form.submit "Search", class: "btn btn-outline-secondary" %>
+            </div>
+        <% end %>
+    </div>
+</div>
+<% @playlists.each do |playlist| %>
+    <div class="container text-center", style="width: 200px;">
+        <div class="row g-0 text-center">
+            <% @counter = 0 %>   
+            <% @failsafe = 0 %>
+            <% while @counter < 4 && @failsafe < 5 %>
+                <% playlist.songs.each do |song| %>
+                    <% if @counter < 4 %>
+                        <% if @counter >= 2 %>
+                                <div class="col-6 p-0">
+                                    <%= image_tag song.featured_image, class: "img-top", width: 100, height: 100 if song.featured_image.attached? %>
+                                </div>
+                        <% end %>
+                        <% if @counter <= 1 %>
+                                <div class="col-6 p-0">
+                                    <%= image_tag song.featured_image, class: "img-bottom", width: 100, height: 100 if song.featured_image.attached? %>
+                                </div>
+                        <% end %>
+                        <% @counter += 1 %>
+                    <% end %>
+                <% end %>
+                <% @failsafe += 1 %>
+            <% end %>
+            <h3 style="text-align: center;"><b><%= playlist.name %></b></h3>
+        </div>
+        <div class="row">
+        </div>
+        <div class="row">
+            <%= button_to "View Playlist", playlist_path(playlist.id), class: "btn btn-dark", method: :get %>
+        </div>
+    </div>
+<% end %>

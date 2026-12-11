@@ -1,17 +1,44 @@
-<div class="row header">
+<div class="row">
     <div class="col">
         <h1>Music Player</h1>
     </div>
-    <div class="link col">
-        <%= link_to "Add a playlist", new_playlist_path %>
+    <div class="col">
+        <div class="dropdown" data-bs-theme="dark">
+            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButtonDark" data-bs-toggle="dropdown" aria-expanded="false">
+                Create
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButtonDark">
+                <li class="dropdown-item">   
+                    <div class="link col">
+                        <%= link_to "Add a playlist", new_playlist_path%>
+                    </div>
+                </li>
+                <li class="dropdown-item">
+                    <div class="link col">
+                        <%= link_to "Add a song", new_song_path %>
+                    </div>
+                </li>
+            </ul>
+        </div> 
     </div>
-    <div class="link col">
-        <%= link_to "Add a song", new_song_path %>
+    <div class="col">
+        <div class="dropdown" data-bs-theme="dark">
+            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButtonDark" data-bs-toggle="dropdown" aria-expanded="false">
+                View
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButtonDark">
+                <li class="dropdown-item">
+                    <div class="link col">
+                        <%= link_to "View Playlists", playlists_path %>
+                    </div>
+                </li>
+                <li class="dropdown-item">
+                    <div class="link col">
+                        <%= link_to "View Songs", songs_path %>
+                    </div> 
+                </li>
+            </ul>
+        </div> 
     </div>
-    <div class="link col">
-        <%= link_to "View Playlists", playlists_path %>
-    </div>
-    <div class="link col">
-        <%= link_to "View Songs", songs_path %>
-    </div>  
 </div>
+            

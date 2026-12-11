@@ -1,19 +1,26 @@
 <%= render "header" %>
-<h1>Songs</h1>
+<h1 class="text-center">Songs</h1>
 <div class="row">
     <div class="container">
         <%= form_with url: "/songs/search", method: :get do |form| %>
-            <%= form.label :query, "Search for:" %>
-            <%= form.search_field :query %>
-            <%= form.submit "Search" %>
+            <div class="row input-group mb-3">
+                <%= form.label "Search", class:"input-group-text col-2", id: "inputGroup-sizing-lg" %>
+                <%= form.text_field :query, class: "form-control col-8" %>
+                <%= form.submit "Search", class: "btn btn-outline-secondary" %>
+            </div>
         <% end %>
     </div>
 </div>
 <% @songs.each do |var| %>
+    <div class="row text-center">      
+        <h3><b><%= var.name %></b> by, <%= var.author %></h3>
+    </div>
     <div class="row">
-        <div class="songDiv">
-            <h3><b><%= var.name %></b> by, <%= var.author %></h3>
-            <h3><%= link_to "View Details", song_path(var) %></h3> 
-        </div>    
+        <div class="text-center">
+            <%= image_tag var.featured_image, id: "songImage", class: "img rounded", width: 300, height: 300 if var.featured_image.attached? %>
+        </div>
+    </div>
+    <div class="row text-center">
+        <%= link_to "View Details", song_path(var) %>
     </div>
 <% end %>

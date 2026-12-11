@@ -1,26 +1,58 @@
-<%= form_with model: @song do |form| %>
-    <div class="row">
-        <%= form.label :name %>
-        <%= form.text_field :name %>
-    </div>
-    <div class="row">
-        <%= form.label :author %>
-        <%= form.text_field :author %>
-    </div>
-    <div class="row">
-        <%= form.label :desc %>
-        <%= form.text_field :desc %>
-    </div>
-    <div class="row">
-        <%= form.label :featured_image %>
-        <%= form.file_field :featured_image, accept: "image/*" %>
-    </div>
-    <div class="row">
-        <%= form.label :featured_audio %>
-        <%= form.file_field :featured_audio, accept: "audio/*" %>
-    </div>
-    <div class="row">
-        <%= form.submit %>
-    </div>
-<% end %>
-
+<div class="container">  
+    <%= form_with model: @song do |form| %>
+        <div class="row input-group input-group-lg mb-3">
+            <div class="col-3">
+                <%= form.label :name, class: "input-group-text", id: "inputGroup-sizing-lg" %>
+            </div>
+            <div class="col-9">
+                <%= form.text_field :name, class: "form-control" %>
+            </div>
+        </div>
+        <div class="row input-group input-group-lg mb-3">
+            <div class="col-3">
+                <%= form.label :author, class: "input-group-text", id: "inputGroup-sizing-lg" %>
+            </div>
+            <div class="col-9">
+                <%= form.text_field :author, class: "form-control" %>
+            </div>
+        </div>
+        <div class="row input-group input-group-lg mb-3">
+            <div class="col-3">
+                <%= form.label :desc, class: "input-group-text", id: "inputGroup-sizing-lg" %>
+            </div>
+            <div class="col-9">
+                <%= form.text_field :desc, class: "form-control" %>
+            </div>
+        </div>
+        <div class="row input-group mb-3">
+            <div class="col-3">
+                <%= form.label "Choose Image", class: "input-group-text", id: "inputGroup-sizing-lg" %>
+            </div>
+            <div class="col-9">
+                <%= form.file_field :featured_image, class: "form-control", id: "inputGroupFile03", accept: "image/*", onchange: "previewImage(event)" %>
+                <img id="preview" src="#" alt="Image Preview" class="rounded" style="display: none; width: 300px; height: 300px;" />
+            </div>
+        </div>
+        <div class="row input-group mb-3">
+            <div class="col-3">
+                <%= form.label "Choose audio", class: "input-group-text", id: "inputGroup-sizing-lg" %>
+            </div>
+            <div class="col-9">
+                <%= form.file_field :featured_audio, class: "form-control", id: "inputGroupFile03", accept: "audio/*" %>
+            </div>
+        </div>
+        <div class="row input-group mb-3">
+            <%= form.submit "Create Song", class: "btn btn-outline-secondary" %>
+        </div>
+    <% end %>
+</div>    
+<script>
+    function previewImage(event) {
+        const input = event.target;
+        const preview = document.getElementById("preview");
+        if (input.files && input.files[0]) {
+        preview.src = URL.createObjectURL(input.files[0]);
+        preview.style.display = "block";
+        }
+    }
+</script>

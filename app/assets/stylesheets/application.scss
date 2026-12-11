@@ -1,0 +1,35 @@
+// Sassy
+@import "bootstrap";
+body{
+    overflow-x: hidden;
+}
+#barContainer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 100px;
+    width: 100%;
+    background-color: rgb(20, 20, 20);
+    z-index: 999;
+}
+
+#bar {
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    height: 3px;
+    width: 0px;
+    background-color: red;
+    z-index: 1000;
+}
+#skipButton {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    transition: transform 0.3s;
+}
+#skipButton:hover{
+    transform: scale(1.1);
+    cursor: pointer;
+}
