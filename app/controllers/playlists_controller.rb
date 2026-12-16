@@ -2,7 +2,7 @@ class PlaylistsController < ApplicationController
     before_action :set_playlist, only: %i[show edit update destroy]
 
     def index
-       @playlists = Playlist.all
+        @playlists = Playlist.all
     end
     def search
         @playlists = Playlist.where("name LIKE ?", "%" + params[:query] + "%")

@@ -100,6 +100,7 @@
         console.log("changing bar")
         const bar = document.getElementById("bar");
         let newBarValue = 100*(playingAudio.currentTime/playingAudio.duration);
+        console.log(bar)
         bar.style.width = `${newBarValue}%`;
     }
     function playAllSongs(event){
