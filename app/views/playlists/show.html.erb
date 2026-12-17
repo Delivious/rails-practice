@@ -9,9 +9,8 @@
     <div class="container">
         <div class="row">
             <div class="text-center col-4 p-5">
-                <%= image_tag song.featured_image, id: "#{song.name}", class: "img rounded", width: 175, height: 175, onclick: "playAllSongs(event)" if song.featured_image.attached? %>
+                <%= image_tag song.featured_image, id: "#{song.name}", class: "img rounded", width: 175, height: 175, onclick: "playSongs(#{url_for(song.featured_audio)})" if song.featured_image.attached? %>
             </div>
-            <%= audio_tag song.featured_audio, id: "#{@counter}" if song.featured_audio.attached? %>
             <div class="text-center col-4 p-5">
                 <%= button_to "Remove from playlist", "/songs/#{song.id}/#{@playlist.id}/removeFromPlaylist", method: :delete, class: "btn btn-danger" %>
             </div>
@@ -24,13 +23,11 @@
 <div class="row text-center">
     <%= link_to "Edit Playlist", edit_playlist_path(@playlist.id) %>
 </div>
-
+<audio src="#"></audio>
 <div id="barContainer"></div>
 <div id="bar"></div>
 <%= image_tag image_path("skip.png"), id: "skipButton", onclick: "skipSong(event)", class: "img rounded", width: 125, height: 50 %>
-
 <script>
-    
     if(window.myAppInterval){
         clearInterval(window.myAppInterval)
         
@@ -38,21 +35,6 @@
     window.myAppInterval = setInterval(()=>{
         progressBar();
     },1000); 
-    for (let i = 0; i < document.getElementsByClassName("img").length; i++){
-        let obj = document.getElementsByClassName("img")[i];
-        obj.addEventListener("click", function(){
-            if(!isPlaying(document.getElementById(i+1))){
-                pauseAll();
-                document.getElementById(i+1).play();
-                sizeChange(obj);
-                document.title = obj.id
-            }
-            else{
-                document.getElementById(i+1).pause();
-                sizeChange(obj);
-            }
-        });
-    }
     function sizeChange(songImage){
         songImage.style.transform = "scale(1.03)";
         setTimeout(()=>{
@@ -80,15 +62,6 @@
     function isPlaying(audio){
         return !audio.paused && !audio.ended && audio.readyState > 2;
     }
-    function pauseAll(){
-        for (let i = 0; i < document.getElementsByTagName("audio").length; i++){
-            let obj = document.getElementsByTagName("audio")[i];
-            if(!obj.paused && !obj.ended && obj.readyState > 2){
-                obj.pause();
-                obj.currentTime = 0;
-            }
-        }
-    }
     function progressBar(){
         let playingAudio = "";
         for (let i = 0; i < document.getElementsByTagName("audio").length; i++){
@@ -103,25 +76,14 @@
         console.log(bar)
         bar.style.width = `${newBarValue}%`;
     }
-    function playAllSongs(event){
-        let playedSongs = event.target.dataset.id || 1;
-        let audioElements = document.getElementsByTagName("audio");
-        setInterval(()=>{
-                for (let i = 0; i < audioElements.length; i++){
-                    if (audioElements[i].currentTime === audioElements[i].duration){
-                        audioElements[i+1].play();
-                        audioElements[i].currentTime = 0;
-                    }
-                }
-        }, 300)
-    }
-    function skipSong(event){
-        for(let i = 0; i < document.getElementsByTagName("audio").length; i++){
-            if(isPlaying(document.getElementsByTagName("audio")[i])){
-                let song = document.getElementsByTagName("audio")[i];
-                song.currentTime = song.duration;
-            }
-        }
+    function playSongs(song){
+        fetch(song)
+            .then(response => response.blob())
+            .then(blob => {
+                const audio = document.getElementsByTagName("audio")[0];
+                audio.src = blob;
+                audio.play()
+            })
     }
 
 </script>
