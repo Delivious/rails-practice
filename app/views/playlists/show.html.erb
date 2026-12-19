@@ -1,4 +1,3 @@
-
 <%= render "header" %>
 <div class="row text-center">
     <h1><%= @playlist.name %></h1>
@@ -6,8 +5,10 @@
 </div>
 <% @counter = 0 %>
 <% @songList = [] %>
+<% @imgList = [] %>
 <% @songs.each do |song| %>
-    <% @songList << "#{url_for(song.featured_audio)}" %>
+    <% @songList << "#{url_for(song.featured_audio)}" if song.featured_audio.attached? %>
+    <% @imgList << "#{url_for(song.featured_image)}" if song.featured_image.attached? %>
     <div class="container">
         <div class="row">
             <div class="text-center col-4 p-5">
@@ -26,103 +27,4 @@
 <div class="row text-center">
     <%= link_to "Edit Playlist", edit_playlist_path(@playlist.id) %>
 </div>
-<audio src="#" class="null"></audio>
-<div id="barContainer"></div>
-<div id="bar"></div>
-<%= image_tag image_path("skip.png"), id: "skipButton", onclick: "skipSong(event)", class: "img rounded", width: 125, height: 50 %>
-<script>
-    window.addEventListener("DOMContentLoaded", () => {
-        playSong(window.curID);
-        document.getElementsByTagName("audio")[0].currentTime = window.curTime;
-    });
-    if(window.myAppInterval){
-        clearInterval(window.myAppInterval)
-        
-    }
-    if(window.timeInterval){
-        clearInterval(window.timeInterval)
-        
-    }
-    window.myAppInterval = setInterval(()=>{
-        progressBar();
-    },1000); 
-    window.timeInterval = setInterval(()=>{
-        window.curTime = document.getElementsByTagName("audio")[0].currentTime;
-    },50);
-    function sizeChange(songImage){
-        songImage.style.transform = "scale(1.03)";
-        setTimeout(()=>{
-            songImage.style.transform = "scale(1.06)";
-        }, 10)
-        setTimeout(()=>{
-            songImage.style.transform = "scale(1.09)";
-        }, 20)
-        setTimeout(()=>{
-            songImage.style.transform = "scale(1.12)";
-        }, 30)
-        setTimeout(()=>{
-            songImage.style.transform = "scale(1.09)";
-        }, 40)
-        setTimeout(()=>{
-            songImage.style.transform = "scale(1.06)";
-        }, 50)
-        setTimeout(()=>{
-            songImage.style.transform = "scale(1.03)";
-        }, 60)
-        setTimeout(()=>{
-            songImage.style.transform = "scale(1.0)";
-        }, 70)
-    }
-    function isPlaying(audio){
-        return !audio.paused && !audio.ended && audio.readyState > 2;
-    }
-    function skipSong(event){
-        const audio = document.getElementsByTagName("audio")[0];
-        const id = audio.classList[0];
-        audio.currentTime = audio.duration;
-        playSong(parseInt(id)+1)
-    }
-    function progressBar(){
-        let playingAudio = "";
-        for (let i = 0; i < document.getElementsByTagName("audio").length; i++){
-            let obj = document.getElementsByTagName("audio")[i];
-            if(isPlaying(obj)){
-                playingAudio = obj;
-            }
-        }
-        const bar = document.getElementById("bar");
-        let newBarValue = 100*(playingAudio.currentTime/playingAudio.duration);
-        bar.style.width = `${newBarValue}%`;
-        if (playingAudio.currentTime >= playingAudio.duration){
-            playSong(parseInt(playingAudio.classList[0])+1)
-        }
-    }
-    function pauseSong(){
-        const audio = document.getElementsByTagName("audio")[0];
-        audio.pause();
-    }
-    function playSong(id){
-        const songList = <%= raw @songList.to_json %>;
-        window.songList = songList;
-        window.curID = id;
-        const audio = document.getElementsByTagName("audio")[0];
-        if (parseInt(audio.className) != id){
-            pauseSong();
-            audio.currentTime = 0;
-            audio.removeAttribute("class");
-            audio.classList.add(id)
-        }
-        const img = document.getElementById(id);
-        sizeChange(img);
-        if(!isPlaying(audio) && audio.currentTime == 0){
-            audio.src = songList[id];
-            audio.play()
-        }
-        else if(audio.currentTime > 0 && isPlaying(audio)){
-            pauseSong();
-        }
-        else{
-            audio.play();
-        }
-    }
-</script>
+<%= render "footer" %>
