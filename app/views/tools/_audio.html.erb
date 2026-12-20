@@ -1,4 +1,7 @@
 <script>
+    console.log("window.curID", window.curID);
+    console.log("window.songList", window.songList);
+    console.log("window.imgList", window.imgList);
     if(window.myAppInterval){
         clearInterval(window.myAppInterval)
         
@@ -12,9 +15,6 @@
     },1000); 
     window.timeInterval = setInterval(()=>{
         window.curTime = document.getElementsByTagName("audio")[0].currentTime;
-        if (window.curTime >= document.getElementsByTagName("audio")[0].duration){
-            playSong(parseInt(window.curID)+1)
-        }
         if (window.imgList.length > 0){
             const img = document.getElementById("songImgBL");
             img.src = window.imgList[window.curID];
@@ -48,9 +48,8 @@
         return !audio.paused && !audio.ended && audio.readyState > 2;
     }
     function skipSong(event){
-        const audio = document.getElementsByTagName("audio")[0];
-        const id = audio.classList[0];
-        audio.currentTime = audio.duration;
+        const id = event.target.id;
+        console.log("Skipping to next song");
         playSong(parseInt(id)+1)
     }
     function progressBar(){
@@ -64,9 +63,6 @@
         const bar = document.getElementById("bar");
         let newBarValue = 100*(playingAudio.currentTime/playingAudio.duration);
         bar.style.width = `${newBarValue}%`;
-        if (playingAudio.currentTime >= playingAudio.duration){
-            playSong(parseInt(playingAudio.classList[0])+1)
-        }
     }
     function pauseSong(){
         const audio = document.getElementsByTagName("audio")[0];
@@ -74,12 +70,12 @@
     }
     function playSong(id){
         let songList = <%= raw @songList.to_json %>;
-        if (songList === undefined || songList.length === 0){
+        if (songList === undefined || songList === null ||songList.length === 0){
             songList = window.songList;
         }
         window.songList = songList;
         let imgList = <%= raw @imgList.to_json %>;
-        if (imgList === undefined || imgList.length === 0){
+        if (imgList === undefined || imgList === null ||imgList.length === 0){
             imgList = window.imgList;
         }
         window.imgList = imgList;
@@ -92,6 +88,7 @@
             audio.classList.add(id)
             const blImg = document.getElementById("songImgBL");
             blImg.src = window.imgList[id];
+            console.log("Updating album art to:", blImg.src);
         }
         const img = document.getElementById(id);
         if(!isPlaying(audio) && audio.currentTime == 0){
