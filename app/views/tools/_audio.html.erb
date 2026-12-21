@@ -1,4 +1,6 @@
 <script>
+    window.songList = [];
+    window.imgList = []
     console.log("window.curID", window.curID);
     console.log("window.songList", window.songList);
     console.log("window.imgList", window.imgList);
@@ -18,6 +20,15 @@
         if (window.imgList.length > 0){
             const img = document.getElementById("songImgBL");
             img.src = window.imgList[window.curID];
+        }
+        if (document.getElementsByTagName("audio")[0].ended){
+            if (window.curID+1 >= window.songList.length){
+                window.curID = 0;
+                playSong(window.curID)
+            }
+            else {
+                playSong(window.curID+1);
+            }
         }
     },50);
     function sizeChange(songImage){
@@ -47,9 +58,43 @@
     function isPlaying(audio){
         return !audio.paused && !audio.ended && audio.readyState > 2;
     }
+    function resumeSong(event){
+        const audio = document.getElementsByTagName("audio")[0];
+        if(!isPlaying(audio)){
+            audio.play();
+        }
+    }
+    function shuffle() {
+        console.log("Start Shuffle IMAGES: " + window.imgList);
+        console.log("Start Shuffle SONGS: " + window.songList);
+        const curSong = window.songList[window.curID];
+        const curImg = window.imgList[window.curID];
+        for (let i = window.imgList.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            if (window.songList[i] !== curSong && window.songList[j] !== curSong){
+                [window.imgList[i], window.imgList[j]] = [window.imgList[j], window.imgList[i]];
+                [window.songList[i], window.songList[j]] = [window.songList[j], window.songList[i]];
+            }
+            
+        }
+        let tempS = window.songList[0];
+        let tempI = window.imgList[0];
+        window.songList[window.curID] = tempS;
+        window.imgList[window.curID] = tempI;
+        window.curID = 0;
+        window.songList[0] = curSong;
+        window.imgList[0] = curImg;
+        console.log("End Shuffle IMAGES: " + window.imgList);
+        console.log("End Shuffle SONGS: " + window.songList);
+    }   
+    function loopSongs(event){
+        const audio = document.getElementsByTagName("audio")[0];
+        audio.loop = !audio.loop;
+    }
     function skipSong(event){
-        const id = event.target.id;
+        let id = window.curID || 0;
         console.log("Skipping to next song");
+        if (parseInt(id)+1 >= window.songList.length) id = -1
         playSong(parseInt(id)+1)
     }
     function progressBar(){
@@ -69,17 +114,31 @@
         audio.pause();
     }
     function playSong(id){
-        let songList = <%= raw @songList.to_json %>;
+        let songList = window.songList;
         if (songList === undefined || songList === null ||songList.length === 0){
-            songList = window.songList;
+            songList = <%= raw @songList.to_json %>;
         }
-        window.songList = songList;
-        let imgList = <%= raw @imgList.to_json %>;
+        try{
+            if (window.songList.length === 0 || window.songList === undefined || window.songList === null){
+                window.songList = songList;
+            }
+        }catch(error){
+                window.songList = songList;
+        }
+        
+        let imgList = window.imgList;
         if (imgList === undefined || imgList === null ||imgList.length === 0){
-            imgList = window.imgList;
+            imgList = <%= raw @imgList.to_json %>;
         }
-        window.imgList = imgList;
+        try{
+            if (window.imgList.length === 0 || window.imgList === undefined || window.imgList === null){
+                window.imgList = imgList;
+            }
+        }catch(error){
+                window.imgList = imgList;
+        }
         window.curID = id;
+        console.log("songList: "+songList)
         const audio = document.getElementsByTagName("audio")[0];
         if (parseInt(audio.className) != id){
             pauseSong();

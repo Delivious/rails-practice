@@ -7,7 +7,6 @@
 <% @songList = [] %>
 <% @imgList = [] %>
 <% @songs.each do |song| %>
-    <% @counter += 1 %>
     <% @songList << "#{url_for(song.featured_audio)}" if song.featured_audio.attached? %>
     <% @imgList << "#{url_for(song.featured_image)}" if song.featured_image.attached? %>
     <div class="container">
@@ -31,8 +30,4 @@
 
 <div id="barContainer"></div>
 <div id="bar"></div>
-<%= image_tag image_path("skip.png"), id: "skipButton", onclick: "skipSong(event)", class: "img rounded", width: 125, height: 50 %>
-<%= image_tag image_path("pauseandplay.png"), id: "playButton", onclick: "playSong(event)", class: "img clip-left play", width: 125, height: 50 %>
-<%= image_tag image_path("pauseandplay.png"), id: "playButton", onclick: "pauseSong(event)", class: "img clip-right pause", width: 125, height: 50 %>
-<%= image_tag image_path("loop.webp"), id: "loopButton", onclick: "loopSongs(event)", class: "img loop", width: 125, height: 50 %>
 <%= render "footer" %>
