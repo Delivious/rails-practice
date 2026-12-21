@@ -33,6 +33,15 @@ body{
     transform: scale(1.1);
     cursor: pointer;
 }
+img#songImgBL {
+    position: fixed;
+    bottom: 30px;
+    left: 20px;
+    height: 60px;
+    width: 60px;
+    z-index: 1000;
+    transition: transform 0.3s;
+}
 .clip-left {
     clip-path: inset(0 50% 0 0);
 }
