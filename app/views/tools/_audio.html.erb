@@ -1,6 +1,5 @@
 <script>
-    window.songList = [];
-    window.imgList = []
+
     console.log("window.curID", window.curID);
     console.log("window.songList", window.songList);
     console.log("window.imgList", window.imgList);
@@ -94,8 +93,8 @@
     function skipSong(event){
         let id = window.curID || 0;
         console.log("Skipping to next song");
-        if (parseInt(id)+1 >= window.songList.length) id = -1
-        playSong(parseInt(id)+1)
+        if (parseInt(id)+1 >= window.songList.length) id = -1;
+        playSong(parseInt(id)+1);
     }
     function progressBar(){
         let playingAudio = "";
@@ -138,13 +137,12 @@
                 window.imgList = imgList;
         }
         window.curID = id;
-        console.log("songList: "+songList)
         const audio = document.getElementsByTagName("audio")[0];
         if (parseInt(audio.className) != id){
             pauseSong();
             audio.currentTime = 0;
             audio.removeAttribute("class");
-            audio.classList.add(id)
+            audio.classList.add(id);
             const blImg = document.getElementById("songImgBL");
             blImg.src = window.imgList[id];
             console.log("Updating album art to:", blImg.src);

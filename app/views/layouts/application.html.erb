@@ -24,7 +24,11 @@
   </head>
 
   <body class="bg-dark text-light">
+    <%= render "tools/header" %>
+    <p class="notice"><%= notice %></p>
+    <p class="alert"><%= alert %></p>
     <audio id="persistent-audio" src="#" class="null" data-turbo-permanent></audio>
     <%= yield %>
+    <%= render "tools/footer" %>
   </body>
 </html>

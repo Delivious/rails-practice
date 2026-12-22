@@ -40,5 +40,42 @@
             </ul>
         </div> 
     </div>
+    <% if !user_signed_in? %>
+        <div class="col">
+            <div class="dropdown" data-bs-theme="dark">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButtonDark" data-bs-toggle="dropdown" aria-expanded="false">
+                    Users
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButtonDark">
+                    <li class="dropdown-item">
+                        <div class="link col">
+                            <%= link_to "Sign Up", new_user_registration_path %>
+                        </div>
+                    </li>
+                    <li class="dropdown-item">
+                        <div class="link col">
+                            <%= link_to "Log In", new_user_session_path %>
+                        </div> 
+                    </li>
+                </ul>
+            </div> 
+        </div>
+    <% end %>
+    <% if user_signed_in? %>
+        <div class="col">
+            <div class="dropdown" data-bs-theme="dark">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButtonDark" data-bs-toggle="dropdown" aria-expanded="false">
+                    Users
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButtonDark">
+                    <li class="dropdown-item">
+                        <div class="link col">
+                            <%= link_to "Log Out", user_logout_path %>
+                        </div>
+                    </li>
+                </ul>
+            </div> 
+        </div>
+    <% end %>
 </div>
 <%= render "tools/bar" %>

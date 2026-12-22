@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  devise_for :users
+  get "users/logout", to: "users#logout", as: "user_logout"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   root "songs#index"
   get "/playlists/search", to: "playlists#search"
